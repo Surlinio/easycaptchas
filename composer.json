@@ -1,0 +1,33 @@
+{
+    "name": "surlinio/easycaptcha",
+    "description": "Een lichte, zelf gehoste en privacyvriendelijke CAPTCHA voor PHP-formulieren.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["captcha", "php", "spam", "privacy", "forms"],
+    "homepage": "https://easycaptchas.nl",
+    "support": {
+        "issues": "https://github.com/Surlinio/easycaptcha-php/issues",
+        "source": "https://github.com/Surlinio/easycaptcha-php"
+    },
+    "authors": [
+        {
+            "name": "Surlinio B.V.",
+            "homepage": "https://surlinio.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "ext-gd": "*",
+        "ext-hash": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Surlinio\\EasyCaptcha\\": "src/"
+        }
+    },
+    "scripts": {
+        "test": "php tests/run.php"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

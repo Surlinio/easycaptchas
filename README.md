@@ -1,16 +1,16 @@
-# EasyCaptcha
+# EasyCaptchas
 
-Een gratis, zelf gehoste en privacyvriendelijke CAPTCHA voor PHP-formulieren. EasyCaptcha gebruikt PHP-sessies en verstuurt geen bezoekersgegevens naar externe partijen.
+A free, self-hosted and privacy-friendly CAPTCHA solution for PHP forms. EasyCaptchas uses PHP sessions and never sends visitor data to third parties.
 
-## Installatie
+## Installation
 
 ```bash
-composer require surlinio/easycaptcha
+composer require surlinio/easycaptchas
 ```
 
-Vereisten: PHP 8.1 of nieuwer, PHP-sessies en de GD-extensie.
+Requirements: PHP 8.1 or newer, PHP sessions and the GD extension.
 
-## Een challenge maken
+## Create a challenge
 
 ```php
 <?php
@@ -18,27 +18,27 @@ Vereisten: PHP 8.1 of nieuwer, PHP-sessies en de GD-extensie.
 session_start();
 require __DIR__.'/vendor/autoload.php';
 
-use Surlinio\EasyCaptcha\EasyCaptcha;
+use Surlinio\EasyCaptchas\EasyCaptchas;
 
-$captcha = new EasyCaptcha();
+$captcha = new EasyCaptchas();
 $challenge = $captcha->create('contact');
 ```
 
-Voeg de challenge toe aan je formulier:
+Add the challenge to your form:
 
 ```php
 <input type="hidden" name="captcha_id"
        value="<?= htmlspecialchars($challenge['id'], ENT_QUOTES, 'UTF-8') ?>">
 
 <img src="/captcha-image.php?id=<?= rawurlencode($challenge['id']) ?>&amp;scope=contact"
-     width="250" height="82" alt="Beveiligingscode van zes tekens">
+     width="250" height="82" alt="Six-character security code">
 
 <input name="captcha_answer" maxlength="6" autocomplete="off">
 ```
 
-## Afbeeldingsendpoint
+## Image endpoint
 
-Maak `captcha-image.php` in je publieke webmap:
+Create `captcha-image.php` in your public web directory:
 
 ```php
 <?php
@@ -46,9 +46,9 @@ Maak `captcha-image.php` in je publieke webmap:
 session_start();
 require dirname(__DIR__).'/vendor/autoload.php';
 
-use Surlinio\EasyCaptcha\EasyCaptcha;
+use Surlinio\EasyCaptchas\EasyCaptchas;
 
-$captcha = new EasyCaptcha();
+$captcha = new EasyCaptchas();
 $id = (string) ($_GET['id'] ?? '');
 $scope = (string) ($_GET['scope'] ?? 'default');
 
@@ -65,7 +65,7 @@ header('X-Content-Type-Options: nosniff');
 echo $png;
 ```
 
-## Antwoord controleren
+## Verify the answer
 
 ```php
 $valid = $captcha->verify(
@@ -75,12 +75,12 @@ $valid = $captcha->verify(
 );
 
 if (!$valid) {
-    $errors['captcha_answer'] = 'De code is onjuist of verlopen.';
+    $errors['captcha_answer'] = 'The code is incorrect or has expired.';
 }
 ```
 
-Codes verlopen standaard na vijf minuten, hebben maximaal drie pogingen en worden na een geslaagde controle direct verwijderd.
+By default, codes expire after five minutes, allow no more than three attempts and are removed immediately after successful verification.
 
-## Licentie
+## License
 
-EasyCaptcha is gratis open-sourcesoftware onder de [MIT-licentie](LICENSE).
+EasyCaptchas is free and open-source software released under the [MIT License](LICENSE).

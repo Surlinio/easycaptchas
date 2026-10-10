@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Surlinio\EasyCaptcha;
+namespace Surlinio\EasyCaptchas;
 
 use RuntimeException;
 
-final class EasyCaptcha
+final class EasyCaptchas
 {
     private const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     private const SESSION_KEY = 'easycaptcha_challenges';
@@ -17,11 +17,11 @@ final class EasyCaptcha
         private readonly int $length = 6,
     ) {
         if (session_status() !== PHP_SESSION_ACTIVE) {
-            throw new RuntimeException('Start de PHP-sessie voordat je EasyCaptcha gebruikt.');
+            throw new RuntimeException('Start the PHP session before using EasyCaptchas.');
         }
 
         if ($ttlSeconds < 1 || $maxAttempts < 1 || $length < 4 || $length > 12) {
-            throw new RuntimeException('Gebruik geldige waarden voor geldigheid, pogingen en codelengte.');
+            throw new RuntimeException('Use valid values for the lifetime, attempt limit and code length.');
         }
     }
 
@@ -78,18 +78,18 @@ final class EasyCaptcha
         $challenge = $_SESSION[self::SESSION_KEY][$id] ?? null;
 
         if (!is_array($challenge) || !hash_equals((string) $challenge['scope'], $scope)) {
-            throw new RuntimeException('De CAPTCHA bestaat niet of is verlopen.');
+            throw new RuntimeException('The CAPTCHA does not exist or has expired.');
         }
 
         $answer = (string) ($challenge['plain_answer'] ?? '');
         if ($answer === '') {
-            throw new RuntimeException('De CAPTCHA-afbeelding is al opgehaald.');
+            throw new RuntimeException('The CAPTCHA image has already been retrieved.');
         }
 
         unset($_SESSION[self::SESSION_KEY][$id]['plain_answer']);
         $image = imagecreatetruecolor($width, $height);
         if ($image === false) {
-            throw new RuntimeException('De CAPTCHA-afbeelding kon niet worden gemaakt.');
+            throw new RuntimeException('The CAPTCHA image could not be created.');
         }
 
         $background = imagecolorallocate($image, 244, 248, 252);
@@ -117,7 +117,7 @@ final class EasyCaptcha
         $png = ob_get_clean();
 
         if (!is_string($png)) {
-            throw new RuntimeException('De CAPTCHA-afbeelding kon niet worden uitgevoerd.');
+            throw new RuntimeException('The CAPTCHA image could not be rendered.');
         }
 
         return $png;
